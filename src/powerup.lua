@@ -4,7 +4,8 @@ active_powerups = {}
 function spawn_random_pill(x, y)
 
     -- Check drop probability
-    if not demo_mode and love.math.random() > POWERUP_DROP_CHANCE then
+    --if not demo_mode and love.math.random() > POWERUP_DROP_CHANCE then
+    if love.math.random() > POWERUP_DROP_CHANCE then
         return
     end
 
@@ -20,7 +21,7 @@ function spawn_random_pill(x, y)
 
     -- Override power-up in demo mode
     if demo_mode and POWERUP_DEMO ~= POWERUP_NONE then
-        powerup = POWERUP_DEMO
+        --powerup = POWERUP_DEMO
     end
 
     -- Spawn power-up

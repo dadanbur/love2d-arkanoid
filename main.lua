@@ -8,32 +8,15 @@ require("data.levels")
 require("data.powerup_data")
 
 -- Game modules
+require("src.state_manager")
+require("src.colors")
 require("src.graphics")
+require("src.print")
 require("src.audio")
 require("src.paddle")
 require("src.ball")
 require("src.brick")
 require("src.powerup")
-
-palette = {
-    [0]  = {0.000, 0.000, 0.000}, -- Black
-    [1]  = {1.000, 1.000, 1.000}, -- White
-    [2]  = {1.000, 0.000, 0.000}, -- Red
-    [3]  = {1.000, 0.565, 0.000}, -- Orange
-    [4]  = {1.000, 1.000, 0.000}, -- Yellow
-    [5]  = {0.000, 1.000, 0.000}, -- Green
-    [6]  = {0.000, 0.439, 1.000}, -- Blue
-    [7]  = {1.000, 0.000, 1.000}, -- Violet
-    [8]  = {0.902, 0.420, 0.604}, -- Pink
-    [9]  = {0.910, 0.710, 0.549}, -- Light peach
-    [10] = {0.341, 0.231, 0.188}, -- Brown
-    [11] = {0.537, 0.345, 0.239}, -- Dark brown
-    [12] = {0.620, 0.620, 0.620}, -- Light gray
-    [13] = {0.400, 0.400, 0.400}, -- Dark gray
-    [14] = {0.910, 0.353, 0.271}, -- Light red
-    [15] = {0.937, 0.631, 0.420}  -- Peach
-}
-
 
 
 function love.load()
@@ -42,7 +25,7 @@ function love.load()
     demo_mode = true
     lives = 3
     score = 0
-    round = 3
+    round = 1
 
     love.window.setMode(
         SCREEN_WIDTH * WINDOW_SCALE,
@@ -59,27 +42,29 @@ function love.load()
     -- Load audio sounds
     load_audio()
    
-    -- Initialize game
-    table.insert(balls, create_ball())   
+    --change_state(intro_state)
 
-    create_level(round)	
+    -- Initialize game
+    start_game()
+
+    create_level(round)
 end
 
 function love.update(dt)
  
-    update_paddle(dt)
-    
-    for _, ball in ipairs(balls) do
-        update_ball(ball, dt)
-    end
+    --update_state()
 
+    update_paddle(dt)
+    update_balls(dt)
     update_pills(dt)
     update_powerups(dt)
-
+    
 end
 
 
 function love.draw()
+    --draw_state()
+
     love.graphics.clear(0, 0, 0)
 
     -- Aplicar escala de dibujo
@@ -96,11 +81,8 @@ function love.draw()
     -- Dibujar todas las bolas
     draw_balls()
 
-    --love.graphics.rectangle("fill", paddle.x, paddle.y, PADDLE_WIDTH, PADDLE_HEIGHT)
-    --love.graphics.draw(paddle_01, paddle.x, paddle.y)
+
     draw_paddle()
-
-
 
     draw_bricks_shadow()
     draw_bricks()
@@ -109,8 +91,6 @@ function love.draw()
     draw_active_powerups()
 
     draw_game_playfield_frame()
-
-
 
     love.graphics.pop()
 end
@@ -138,6 +118,36 @@ function draw_paddle()
     love.graphics.setColor(1, 1, 1, 1)
     love.graphics.draw(paddle_images, sprite, x, y)
 end
+
+
+function start_game()
+    lives = 3
+    score = 0
+    round = 1
+
+    if demo_mode then
+    	lives = 300
+    	round = 1
+    end
+
+    balls = {}
+    laser_shots = {}
+    pills = {}
+    active_powerups = {}
+
+    paddle.width = PADDLE_WIDTH
+    paddle.laser = false
+    --paddle.sprite = PADDLE_SPRITE
+    paddle.animation.sprites = paddle_sprites.normal
+    paddle.dx = 0
+
+    local ball = create_ball()
+    table.insert(balls, ball)
+    reset_ball(ball)
+
+    --change_state(intro_state)
+end
+
 
 function create_level(level_index)
 
@@ -204,6 +214,13 @@ function draw_hud_score()
     love.graphics.setColor(1, 1, 1, 1)
     love.graphics.print(round, x, y + 10)
     love.graphics.setColor(1, 1, 1, 1)
+
+    -- Top Hud
+    print_text("1UP", 50, 0, ALIGN_CENTER, COLOR_RED)
+    local score_text = string.format("%02d", score)
+    print_text(score_text, 72, 8, ALIGN_RIGHT, COLOR_WHITE)
+    print_text("HIGH SCORE", 130, 0, ALIGN_CENTER, COLOR_RED)
+    print_text("50000", 130, 8, ALIGN_CENTER, COLOR_WHITE)
 end
 
 

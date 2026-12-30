@@ -49,6 +49,8 @@ function load_graphics()
 
    -- Arkanoid logo
     arkanoid_logo_01 = love.graphics.newImage("assets/arkanoid-logo-1.png")
+    arkanoid_logo_03 = love.graphics.newImage("assets/arkanoid-logo-3.png")
+    arkanoid_logo_03:setFilter("linear", "linear")
 
     arcade_font = love.graphics.newFont("assets/fonts/arcade_n.ttf", 8)
     love.graphics.setFont(arcade_font)
@@ -336,7 +338,7 @@ function draw_debug_areas()
 end
 
 function draw_pills()
-    love.graphics.print("PILLS: " .. #pills, 0, 0)
+    --love.graphics.print("PILLS: " .. #pills, 0, 0)
     for _, pill in ipairs(pills) do
         draw_pill(pill)
     end

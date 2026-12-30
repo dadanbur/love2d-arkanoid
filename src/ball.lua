@@ -57,6 +57,12 @@ function set_angle(ball,ang)
 	end
 end
 
+function update_balls(dt)
+    for _, ball in ipairs(balls) do
+        update_ball(ball, dt)
+    end
+end
+
 function update_ball(ball, dt)
 
 	if ball.stuck then
@@ -113,6 +119,17 @@ function update_ball(ball, dt)
 
     check_ball_paddle(ball)
     check_ball_bricks(ball)
+end
+
+function reset_ball(ball)
+	ball.stuck = true
+	paddle.stuck_catch = math.floor(paddle.width / 2) + 4
+
+	ball.x = paddle.x + paddle.stuck_catch
+	ball.y = paddle.y - ball.r
+
+	ball.gold_hits = 0
+
 end
 
 function nudge_ball(ball)
@@ -234,7 +251,40 @@ function hit_brick(brick, ball)
     elseif from_bottom then
         ball.y = brick.y + brick.height + ball.r
         ball.dy = math.abs(ball.dy)
-    end    
+    else
+		-- Ball is already inside the brick.
+		-- Push it out using the smallest penetration.
+
+		local left = ball.x + ball.r - brick.x
+		local right = brick.x + brick.width - (ball.x - ball.r)
+		local top = ball.y + ball.r - brick.y
+		local bottom = brick.y + brick.height - (ball.y - ball.r)
+
+		local penetration_x = math.min(left, right)
+		local penetration_y = math.min(top, bottom)
+
+		if penetration_x < penetration_y then
+
+			if ball.x < brick.x + brick.width / 2 then
+				ball.x = brick.x - ball.r
+				ball.dx = -math.abs(ball.dx)
+			else
+				ball.x = brick.x + brick.width + ball.r
+				ball.dx = math.abs(ball.dx)
+			end
+
+		else
+
+			if ball.y < brick.y + brick.height / 2 then
+				ball.y = brick.y - ball.r
+				ball.dy = -math.abs(ball.dy)
+			else
+				ball.y = brick.y + brick.height + ball.r
+				ball.dy = math.abs(ball.dy)
+			end
+
+		end
+	end    
 
 	-- Damage the brick after resolving the collision
 	if not ball.mega or brick.hits < 0 then
