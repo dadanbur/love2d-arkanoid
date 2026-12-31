@@ -76,6 +76,17 @@ paddle_sprite_data = {
     },        
 }
 
+-- Laser Bullets Sprite
+laser_sprite_data = { 
+    bullet = { x = 152, y = 48, width = 3, height = 8 },
+    explosion = {
+        animation = {
+            { x = 152, y = 64, width = 3, height = 3 }, -- frame 1
+            { x = 153, y = 56, width = 4, height = 3 }  -- frame 2
+        }
+        }     
+}
+
 -- Paddle sprite definitions
 powerup_sprite_data = {
 

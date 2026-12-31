@@ -19,6 +19,8 @@ COLOR_LIGHT_GRAY = 12
 COLOR_DARK_GRAY = 13
 COLOR_LIGHT_RED = 14
 COLOR_PEACH = 15
+COLOR_DARK_BLUE = 16
+
 
 -- Color palette
 palette = {
@@ -29,6 +31,7 @@ palette = {
     [COLOR_YELLOW]      = {1.000, 1.000, 0.000},
     [COLOR_GREEN]       = {0.000, 1.000, 0.000},
     [COLOR_BLUE]        = {0.000, 0.439, 1.000},
+    [COLOR_DARK_BLUE]   = {0.114, 0.169, 0.325},
     [COLOR_VIOLET]      = {1.000, 0.000, 1.000},
     [COLOR_PINK]        = {0.902, 0.420, 0.604},
     [COLOR_LIGHT_PEACH] = {0.910, 0.710, 0.549},

@@ -47,7 +47,7 @@ powerup_types = {
         name = "LASER",
         text = "LASER",
         label = "L",
-        color = 8,
+        color = COLOR_RED,
         sprite = "laser"
     },
 

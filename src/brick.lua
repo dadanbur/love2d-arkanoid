@@ -17,3 +17,20 @@ function create_brick(data, col, row, bricks_y)
     })
 
 end
+
+function check_bullet_bricks(bullet)
+    for _, brick in ipairs(bricks) do
+        if brick.alive and check_collision(bullet, brick) then
+            damage_brick(brick)
+            --play_sfx("hit_brick")
+
+            if brick.type == 9 or brick.type == 10 then
+                brick.flash = true
+            end
+
+            return true
+        end
+    end
+
+    return false
+end

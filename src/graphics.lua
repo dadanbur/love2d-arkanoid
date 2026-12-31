@@ -2,6 +2,7 @@ brick_sprites = {}
 paddle_sprites = {}
 ball_sprites={}
 powerup_sprites={}
+laser_sprites = {}
 
 -- Background images
 fields = {}
@@ -47,12 +48,14 @@ function load_graphics()
     paddle.animation.sprites = paddle_sprites.normal
     powerup_sprites = load_sprites(powerup_images, powerup_sprite_data)
 
+    laser_sprites = load_sprites(paddle_images, laser_sprite_data)
+
    -- Arkanoid logo
     arkanoid_logo_01 = love.graphics.newImage("assets/arkanoid-logo-1.png")
     arkanoid_logo_03 = love.graphics.newImage("assets/arkanoid-logo-3.png")
     arkanoid_logo_03:setFilter("linear", "linear")
 
-    arcade_font = love.graphics.newFont("assets/fonts/arcade_n.ttf", 8)
+    arcade_font = love.graphics.newFont("assets/fonts/ARCADE_N.TTF", 8)
     love.graphics.setFont(arcade_font)
     arcade_font:setFilter("nearest", "nearest")
 end
@@ -395,15 +398,31 @@ function draw_active_powerups()
             )
 
             -- Draw name
-            local color = palette[p.color]
-            love.graphics.setColor(color[1], color[2], color[3])
-            love.graphics.print(p.name, x + 20, y - 1)
-            --font_print(p.name, x + 20, y + 1, p.color)
-            love.graphics.setColor(1, 1, 1, 1)
+            print_text(p.name, x + 20, y - 1, ALIGN_LEFT, COLOR_WHITE)
+            --print_text(p.name, x + 20, y - 1, ALIGN_LEFT, p.color)
         end
 
         y = y + 12
 
     end
 
+end
+
+function draw_bullets()
+    for _, shot in ipairs(laser_shots) do
+        for _, bullet in ipairs(shot.bullets) do
+            love.graphics.draw(paddle_images, laser_sprites.bullet, bullet.x, bullet.y)
+        end
+    end
+end
+
+function draw_laser_explosions()
+    for _, explosion in ipairs(laser_explosions) do
+        love.graphics.draw(
+            paddle_images,
+            laser_sprites.explosion[explosion.frame],
+            explosion.x,
+            explosion.y
+        )
+    end
 end

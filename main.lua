@@ -8,7 +8,6 @@ require("data.levels")
 require("data.powerup_data")
 
 -- Game modules
-require("src.state_manager")
 require("src.colors")
 require("src.graphics")
 require("src.print")
@@ -17,6 +16,7 @@ require("src.paddle")
 require("src.ball")
 require("src.brick")
 require("src.powerup")
+require("src.state_manager")
 
 
 function love.load()
@@ -47,60 +47,45 @@ function love.load()
     -- Initialize game
     start_game()
 
-    create_level(round)
+    --create_level(round)
 end
 
 function love.update(dt)
  
-    --update_state()
+    update_state(dt)
 
-    update_paddle(dt)
-    update_balls(dt)
-    update_pills(dt)
-    update_powerups(dt)
+    --gameplay_update(dt)
     
 end
 
 
 function love.draw()
-    --draw_state()
+    draw_state()
 
-    love.graphics.clear(0, 0, 0)
+    -- love.graphics.clear(0, 0, 0)
 
-    -- Aplicar escala de dibujo
-    love.graphics.push()
-    love.graphics.scale(WINDOW_SCALE, WINDOW_SCALE)
+    -- -- Aplicar escala de dibujo
+    -- love.graphics.push()
+    -- love.graphics.scale(WINDOW_SCALE, WINDOW_SCALE)
 
-    love.graphics.setColor(1, 1, 1, 1)
+    -- love.graphics.setColor(1, 1, 1, 1)
 
-    draw_game_playfield()
-    --draw_debug_areas()
+    -- gameplay_draw()
 
-    draw_hud_score()
- 
-    -- Dibujar todas las bolas
-    draw_balls()
-
-
-    draw_paddle()
-
-    draw_bricks_shadow()
-    draw_bricks()
-
-    draw_pills()
-    draw_active_powerups()
-
-    draw_game_playfield_frame()
-
-    love.graphics.pop()
+    -- love.graphics.pop()
 end
 
 function love.keypressed(key)
+    keypressed_state(key)
 
-    if demo_mode and key == "x" then
-        round = round + 1
-        create_level(round)
-    end
+    -- if demo_mode and key == "x" then
+    --     round = round + 1
+    --     create_level(round)
+    -- end
+
+    -- if key == "z" and paddle.laser then
+    --     fire_lasers()
+    -- end
 
 end
 
@@ -145,9 +130,16 @@ function start_game()
     table.insert(balls, ball)
     reset_ball(ball)
 
-    --change_state(intro_state)
+    change_state(intro_state)
 end
 
+function init_level()
+	--deactivate_all_powerups()
+	active_powerups = {}
+	pills = {}
+	bricks = {}
+	create_level(round)	
+end
 
 function create_level(level_index)
 
@@ -184,7 +176,26 @@ function create_level(level_index)
     end
 end
 
+function next_level()
+    round = round + 1
 
+    if round > #levels then
+        -- Game completed
+        change_state(gamecompleted_state)
+        return
+    end
+
+    create_level(round)
+    balls = {}
+    local ball = create_ball()
+    table.insert(balls, ball)
+    reset_ball(ball)
+
+    if state_manager.current ~= gamecompleted_state then
+		change_state(round_state)
+	end
+
+end
 
 function draw_hud_score()
     local x = HUD_X + 10

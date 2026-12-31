@@ -58,8 +58,8 @@ function set_angle(ball,ang)
 end
 
 function update_balls(dt)
-    for _, ball in ipairs(balls) do
-        update_ball(ball, dt)
+    for i = #balls, 1, -1 do
+        update_ball(balls[i], dt)
     end
 end
 
@@ -111,14 +111,45 @@ function update_ball(ball, dt)
 
     -- Rebote contra pared inferior
     if ball.y + ball.r >= GAME_BOTTOM then
-        ball.y = GAME_BOTTOM - ball.r
-        ball.dy = -math.abs(ball.dy)
-        --sfx_06:stop()
-        --sfx_06:play()
+		if demo_mode then
+			ball.y = GAME_BOTTOM - ball.r
+			ball.dy = -math.abs(ball.dy)
+		else
+			remove_ball(ball)
+			return
+		end
     end
 
     check_ball_paddle(ball)
     check_ball_bricks(ball)
+end
+
+function remove_ball(ball)
+	--sfx(2)
+	
+ 	local index
+    for i, b in ipairs(balls) do
+        if b == ball then
+            index = i
+            break
+        end
+    end
+
+	if #balls <= 1 then
+	
+		lives = lives - 1
+		
+		if lives > 0 then
+			balls[1] = create_ball()
+			reset_ball(balls[1])
+		else
+			table.remove(balls, index)
+			change_state(gameover_state)
+		end
+		
+	else 
+		table.remove(balls, index)
+	end
 end
 
 function reset_ball(ball)
@@ -307,9 +338,9 @@ function damage_brick(brick)
 			score = score + brick.score
 			remaining_bricks = remaining_bricks - 1
 			if remaining_bricks == 0 then
-        	--	next_level()
-				round = round + 1
-				create_level(round)
+        	    next_level()
+				--round = round + 1
+				--create_level(round)
         	end
         	spawn_random_pill(brick.x,brick.y)
 		end

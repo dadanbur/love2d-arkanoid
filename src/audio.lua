@@ -11,6 +11,10 @@ function load_audio()
         "assets/audio/sfx_01.wav", "static"
     )
 
+    audio.sfx.fire_lasers = love.audio.newSource(
+        "assets/audio/sfx_03.wav", "static"
+    )    
+
     audio.sfx.hit_paddle = love.audio.newSource(
         "assets/audio/sfx_06.wav", "static"
     )

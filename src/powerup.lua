@@ -4,8 +4,8 @@ active_powerups = {}
 function spawn_random_pill(x, y)
 
     -- Check drop probability
-    --if not demo_mode and love.math.random() > POWERUP_DROP_CHANCE then
-    if love.math.random() > POWERUP_DROP_CHANCE then
+    if not demo_mode and love.math.random() > POWERUP_DROP_CHANCE then
+    --if love.math.random() > POWERUP_DROP_CHANCE then
         return
     end
 
@@ -21,7 +21,7 @@ function spawn_random_pill(x, y)
 
     -- Override power-up in demo mode
     if demo_mode and POWERUP_DEMO ~= POWERUP_NONE then
-        --powerup = POWERUP_DEMO
+        powerup = POWERUP_DEMO
     end
 
     -- Spawn power-up
@@ -112,6 +112,7 @@ function activate_powerup(kind, duration)
 
 	if kind == POWERUP_LASER then
         paddle.animation.sprites = paddle_sprites.laser
+        paddle.laser = true
 	    return
 	end  
 
@@ -149,6 +150,7 @@ function deactivate_powerup(kind)
 
 	if kind == POWERUP_LASER then
         paddle.animation.sprites = paddle_sprites.normal
+        paddle.laser = false
 	    return
 	end    
 
@@ -194,4 +196,90 @@ function update_powerups(dt)
 
     end
 
+end
+
+laser_shots = {}
+laser_explosions = {}
+
+function fire_lasers()
+    if not paddle.laser then return end
+
+    -- Solo si cabe un par completo (m�ximo 4 balas = 2 pares)
+    if #laser_shots > 2 then return end
+
+    local y = paddle.y - 4
+    local left_x  = paddle.x + 10
+    local right_x = paddle.x + paddle.width - 13
+
+    local shot = {
+        bullets = {
+            { x = left_x,  y = y, width = 3, height = 8, speed = PADDLE_LASER_SPEED },
+            { x = right_x, y = y, width = 3, height = 8, speed = PADDLE_LASER_SPEED }
+        }
+    }
+
+    table.insert(laser_shots, shot)
+
+    play_sfx("fire_lasers")
+end
+
+function update_bullets(dt)
+    for i = #laser_shots, 1, -1 do
+        local shot = laser_shots[i]
+
+        -- 1) Move every bullet in the pair
+        for _, bullet in ipairs(shot.bullets) do
+            bullet.y = bullet.y - bullet.speed * dt
+        end
+
+        -- 2) Check collisions after moving
+        local hit = false
+        local out = false
+
+        for _, bullet in ipairs(shot.bullets) do
+            if bullet.y + bullet.height < GAME_Y then
+                out = true
+                break
+            elseif check_bullet_bricks(bullet) then
+                hit = true
+                break
+            end
+        end
+
+        if hit then
+            -- Both bullets explode when either one hits
+            for _, bullet in ipairs(shot.bullets) do
+                spawn_explosion(bullet.x, bullet.y)
+            end
+            table.remove(laser_shots, i)
+
+        elseif out then
+            -- The pair left the top of the playfield: remove without explosion
+            table.remove(laser_shots, i)
+        end
+    end
+end
+
+function spawn_explosion(x, y)
+    table.insert(laser_explosions, {
+        x = x,
+        y = y,
+        timer = 0,
+        frame = 1
+    })
+end
+
+function update_laser_explosions(dt)
+    for i = #laser_explosions, 1, -1 do
+        local explosion = laser_explosions[i]
+
+        explosion.timer = explosion.timer + dt
+        explosion.frame = math.floor(
+            explosion.timer / PADDLE_LASER_EXPLOSION_FRAME_TIME
+        ) + 1
+
+        if explosion.frame > #laser_sprites.explosion then
+            table.remove(laser_explosions, i)
+        end
+    end
 end
