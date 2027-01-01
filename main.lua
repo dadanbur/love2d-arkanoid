@@ -122,8 +122,9 @@ function start_game()
 
     paddle.width = PADDLE_WIDTH
     paddle.laser = false
-    --paddle.sprite = PADDLE_SPRITE
     paddle.animation.sprites = paddle_sprites.normal
+    --paddle.animation.sprites = paddle_sprites.animation,
+
     paddle.dx = 0
 
     local ball = create_ball()
@@ -134,7 +135,7 @@ function start_game()
 end
 
 function init_level()
-	--deactivate_all_powerups()
+	deactivate_all_powerups()
 	active_powerups = {}
 	pills = {}
 	bricks = {}

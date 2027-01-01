@@ -91,17 +91,9 @@ function gameplay_draw()
 end
 
 function gameplay_ready_draw()
-    -- draw_background()
-    -- draw_left_margin()
-    -- draw_game_area()
-    -- draw_bricks_shadow()
-    -- draw_bricks()
-    -- draw_game_frame()
-    -- draw_hud()
-    -- draw_hud_score()
-
 	draw_game_playfield()
 	draw_hud_score()
+	--draw_paddle()
     draw_bricks_shadow()
     draw_bricks()
     draw_pills()

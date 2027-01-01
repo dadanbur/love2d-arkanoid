@@ -10,7 +10,7 @@ POWERUP_DISRUPTION	    = 5
 POWERUP_BREAK			= 6
 POWERUP_PLAYER			= 7
 POWERUP_MEGA			= 8
-POWERUP_DEMO			= POWERUP_LASER
+POWERUP_DEMO			= POWERUP_BREAK
 
 -- Random power-up selection
 powerup_ids = {

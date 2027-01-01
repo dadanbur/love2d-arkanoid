@@ -72,8 +72,19 @@ paddle_sprite_data = {
             { x = 144, y = 16, width = 32, height = 8 },
             { x = 144, y = 24, width = 32, height = 8 },
             { x = 144, y = 32, width = 32, height = 8 },
-            { x = 144, y = 40, width = 32, height = 8 }        }
-    },        
+            { x = 144, y = 40, width = 32, height = 8 }        
+        }
+    },  
+    -- Creation animation
+    creation = {
+        animation = {
+            { x = 0, y = 0,  width = 32, height = 8 },
+            { x = 0, y = 8,  width = 32, height = 8 },
+            { x = 0, y = 16, width = 32, height = 8 },
+            { x = 0, y = 24, width = 32, height = 8 },
+            { x = 0, y = 32, width = 32, height = 8 }
+        }
+    },      
 }
 
 -- Laser Bullets Sprite

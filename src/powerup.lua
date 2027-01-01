@@ -128,6 +128,12 @@ function activate_powerup(kind, duration)
 	    return
 	end    
 
+	if kind == POWERUP_BREAK then
+	    next_level()
+	    active_powerups[kind] = 60
+	    return
+	end     
+
 end
 
 function deactivate_powerup(kind)
@@ -154,6 +160,12 @@ function deactivate_powerup(kind)
 	    return
 	end    
 
+end
+
+function deactivate_all_powerups()
+    for _, powerup in ipairs(active_powerups) do
+        deactivate_powerup(powerup)
+    end
 end
 
 function powerup_slow_ball(active)

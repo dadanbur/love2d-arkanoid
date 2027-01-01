@@ -1,5 +1,5 @@
 -- Version
-VERSION = "v0.2.0-beta"
+VERSION = "v0.1.0-beta"
 
 -- Window scaling
 WINDOW_SCALE = 3
