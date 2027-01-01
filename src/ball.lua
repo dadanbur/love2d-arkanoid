@@ -227,7 +227,7 @@ function check_ball_paddle(ball)
 		ball.stuck_timer = 0
 	
 		-- Place the ball above the paddle
-		ball.y = pad.y - ball.r
+		ball.y = pad.y - ball.r - 3
 		
 		if has_powerup(POWERUP_CATCH) then
 			ball.stuck = true

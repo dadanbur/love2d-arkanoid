@@ -22,7 +22,7 @@ require("src.state_manager")
 function love.load()
     love.window.setTitle("Arkanoid")
 
-    demo_mode = true
+    demo_mode = false
     lives = 3
     score = 0
     round = 1
@@ -120,6 +120,7 @@ function start_game()
     pills = {}
     active_powerups = {}
 
+    paddle.x = PADDLE_X
     paddle.width = PADDLE_WIDTH
     paddle.laser = false
     paddle.animation.sprites = paddle_sprites.normal
@@ -186,11 +187,13 @@ function next_level()
         return
     end
 
+    paddle.x = PADDLE_X
     create_level(round)
     balls = {}
     local ball = create_ball()
     table.insert(balls, ball)
     reset_ball(ball)
+
 
     if state_manager.current ~= gamecompleted_state then
 		change_state(round_state)

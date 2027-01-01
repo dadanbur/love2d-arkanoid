@@ -163,7 +163,7 @@ function deactivate_powerup(kind)
 end
 
 function deactivate_all_powerups()
-    for _, powerup in ipairs(active_powerups) do
+    for powerup in pairs(active_powerups) do
         deactivate_powerup(powerup)
     end
 end
